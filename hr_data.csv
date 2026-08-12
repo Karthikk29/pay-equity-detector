@@ -1,0 +1,91 @@
+employee_id,role,level,gender,location,annual_salary_lakhs
+E001,Software Engineer,L1,Male,Bangalore,8.31
+E002,Software Engineer,L1,Male,Bangalore,7.54
+E003,Software Engineer,L1,Male,Remote,8.31
+E004,Software Engineer,L1,Male,Remote,7.9
+E005,Software Engineer,L1,Male,Bangalore,7.64
+E006,Software Engineer,L2,Male,Remote,13.33
+E007,Software Engineer,L2,Female,Bangalore,13.89
+E008,Software Engineer,L2,Female,Bangalore,14.58
+E009,Software Engineer,L2,Male,Remote,13.83
+E010,Software Engineer,L2,Female,Bangalore,13.36
+E011,Software Engineer,L3,Male,Bangalore,21.58
+E012,Software Engineer,L3,Female,Mumbai,22.37
+E013,Software Engineer,L3,Female,Remote,20.68
+E014,Software Engineer,L3,Male,Remote,21.27
+E015,Software Engineer,L4,Female,Remote,26.44
+E016,Software Engineer,L4,Female,Bangalore,33.82
+E017,Software Engineer,L4,Female,Mumbai,31.76
+E018,Software Engineer,L4,Male,Mumbai,31.26
+E019,Software Engineer,L4,Female,Remote,34.24
+E020,Product Manager,L1,Male,Remote,10.37
+E021,Product Manager,L1,Male,Mumbai,9.81
+E022,Product Manager,L1,Male,Remote,9.72
+E023,Product Manager,L1,Male,Bangalore,10.51
+E024,Product Manager,L1,Female,Mumbai,9.63
+E025,Product Manager,L2,Female,Bangalore,18.45
+E026,Product Manager,L2,Female,Remote,17.88
+E027,Product Manager,L2,Female,Bangalore,17.27
+E028,Product Manager,L3,Female,Remote,28.38
+E029,Product Manager,L3,Female,Mumbai,26.74
+E030,Product Manager,L3,Female,Bangalore,29.15
+E031,Product Manager,L3,Male,Remote,26.48
+E032,Product Manager,L3,Female,Remote,23.79
+E033,Product Manager,L4,Female,Remote,33.22
+E034,Product Manager,L4,Female,Remote,31.64
+E035,Product Manager,L4,Male,Remote,42.41
+E036,Product Manager,L4,Female,Remote,41.68
+E037,Product Manager,L4,Male,Remote,38.71
+E038,Data Analyst,L1,Male,Bangalore,6.86
+E039,Data Analyst,L1,Male,Remote,7.51
+E040,Data Analyst,L1,Male,Remote,6.8
+E041,Data Analyst,L1,Male,Bangalore,7.48
+E042,Data Analyst,L1,Female,Bangalore,6.5
+E043,Data Analyst,L2,Male,Bangalore,12.45
+E044,Data Analyst,L2,Male,Remote,12.51
+E045,Data Analyst,L2,Male,Remote,11.95
+E046,Data Analyst,L2,Male,Mumbai,12.05
+E047,Data Analyst,L2,Female,Bangalore,12.82
+E048,Data Analyst,L3,Male,Remote,17.46
+E049,Data Analyst,L3,Female,Mumbai,19.15
+E050,Data Analyst,L3,Male,Bangalore,16.74
+E051,Data Analyst,L3,Male,Remote,18.16
+E052,Data Analyst,L3,Male,Bangalore,16.76
+E053,Data Analyst,L4,Male,Bangalore,24.2
+E054,Data Analyst,L4,Male,Mumbai,24.21
+E055,Data Analyst,L4,Male,Mumbai,26.7
+E056,Data Analyst,L4,Male,Remote,24.47
+E057,Data Analyst,L4,Female,Bangalore,27.18
+E058,Sales Executive,L1,Male,Bangalore,6.15
+E059,Sales Executive,L1,Female,Mumbai,5.91
+E060,Sales Executive,L1,Male,Remote,6.15
+E061,Sales Executive,L2,Male,Bangalore,9.84
+E062,Sales Executive,L2,Female,Bangalore,9.6
+E063,Sales Executive,L2,Male,Remote,9.92
+E064,Sales Executive,L2,Female,Bangalore,9.65
+E065,Sales Executive,L2,Male,Bangalore,9.91
+E066,Sales Executive,L3,Male,Bangalore,16.39
+E067,Sales Executive,L3,Male,Bangalore,17.09
+E068,Sales Executive,L3,Male,Bangalore,15.76
+E069,Sales Executive,L3,Female,Bangalore,16.93
+E070,Sales Executive,L3,Male,Mumbai,14.73
+E071,Sales Executive,L4,Female,Mumbai,23.18
+E072,Sales Executive,L4,Female,Bangalore,18.82
+E073,Sales Executive,L4,Male,Remote,23.28
+E074,Sales Executive,L4,Male,Remote,23.91
+E075,Designer,L1,Male,Bangalore,7.52
+E076,Designer,L1,Male,Bangalore,6.52
+E077,Designer,L1,Male,Remote,7.41
+E078,Designer,L1,Female,Bangalore,7.49
+E079,Designer,L1,Male,Remote,7.11
+E080,Designer,L2,Male,Mumbai,12.3
+E081,Designer,L2,Female,Mumbai,11.43
+E082,Designer,L2,Female,Bangalore,11.55
+E083,Designer,L2,Male,Remote,12.28
+E084,Designer,L2,Female,Mumbai,12.82
+E085,Designer,L3,Male,Mumbai,19.37
+E086,Designer,L3,Male,Bangalore,19.11
+E087,Designer,L3,Female,Bangalore,20.32
+E088,Designer,L4,Female,Mumbai,26.47
+E089,Designer,L4,Female,Remote,30.17
+E090,Designer,L4,Male,Remote,29.42

@@ -1,0 +1,52 @@
+[
+  {
+    "employee_id": "E072",
+    "role": "Sales Executive",
+    "level": "L4",
+    "gender": "Female",
+    "location": "Bangalore",
+    "salary_lakhs": 18.82,
+    "peer_median_lakhs": 23.23,
+    "pct_below_median": 19.0
+  },
+  {
+    "employee_id": "E034",
+    "role": "Product Manager",
+    "level": "L4",
+    "gender": "Female",
+    "location": "Remote",
+    "salary_lakhs": 31.64,
+    "peer_median_lakhs": 38.71,
+    "pct_below_median": 18.3
+  },
+  {
+    "employee_id": "E015",
+    "role": "Software Engineer",
+    "level": "L4",
+    "gender": "Female",
+    "location": "Remote",
+    "salary_lakhs": 26.44,
+    "peer_median_lakhs": 31.76,
+    "pct_below_median": 16.8
+  },
+  {
+    "employee_id": "E033",
+    "role": "Product Manager",
+    "level": "L4",
+    "gender": "Female",
+    "location": "Remote",
+    "salary_lakhs": 33.22,
+    "peer_median_lakhs": 38.71,
+    "pct_below_median": 14.2
+  },
+  {
+    "employee_id": "E076",
+    "role": "Designer",
+    "level": "L1",
+    "gender": "Male",
+    "location": "Bangalore",
+    "salary_lakhs": 6.52,
+    "peer_median_lakhs": 7.41,
+    "pct_below_median": 12.0
+  }
+]
