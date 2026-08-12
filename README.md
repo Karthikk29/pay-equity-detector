@@ -1,106 +1,82 @@
-# ⚖️ AI Pay-Equity & Outlier Analytics Layer
+# ⚖️ CompGuard Enterprise | AI Pay-Equity & Compensation Intelligence Platform (v2.0)
 
-An end-to-end open-source system that ingests HR compensation datasets, performs automated statistical pay-equity outlier detection, visualizes cohort trends in an interactive dashboard, and synthesizes executive narrative briefs using an LLM.
-
----
-
-## 📌 1. What This Project Does
-
-In modern HR and Compensation Management, detecting pay gaps across gender, tenure, or levels is typically done through complex spreadsheet audits or static reports. 
-
-This project solves two critical challenges:
-1. **Automated Bias & Outlier Detection**: Automatically identifies employees paid significantly below their peer cohort median (same role & level), highlighting potential pay-equity anomalies (e.g. female skew at senior levels).
-2. **AI Executive Briefing Layer**: Replaces dense data tables with concise, natural-language executive summaries written by Claude AI, giving HR leads and founders actionable next steps in under 60 seconds.
+An end-to-end enterprise platform that ingests HR compensation datasets, performs automated multivariable OLS regression modeling, computes statistically controlled pay parity, provides an interactive remediation budget simulator, and generates executive AI narrative briefs using Claude AI.
 
 ---
 
-## ⚙️ 2. How It Works (Step-by-Step Flow)
+## 📌 1. What This Platform Does
+
+Modern compensation governance requires moving beyond static spreadsheet medians to **statistically controlled pay equity analysis**.
+
+CompGuard Enterprise delivers three core capabilities:
+1. **Multivariable Regression & Controlled Pay Parity**: Uses Ordinary Least Squares (OLS) regression to control for performance rating, tenure, total experience, role, level, and location—isolating statistically unexplained pay disparities.
+2. **Interactive Remediation & Budget Solver**: Allows compensation leaders to simulate pay adjustment scenarios with budget sliders, prioritizing high-performance and severe gender gap anomalies.
+3. **Multi-Modal AI Briefing Center**: Uses Claude AI to generate Board Summaries, Manager 1-on-1 Talking Points, and Compliance Audit Memos.
+4. **Universal HRMS Custom CSV Schema Mapper**: Drag-and-drop custom CSV exports from any HRMS (BambooHR, Workday, Darwinbox, Rippling) with dynamic column mapping.
+
+---
+
+## ⚙️ 2. Platform Architecture & Data Flow
 
 ```
 ┌────────────────────────────────┐
-│  1. Mock HR Dataset Generator  │ ──► hr_data.csv (90 Employees)
+│  1. Custom CSV / HRMS Ingestion │ ──► Dynamic Schema Mapper UI
 └────────────────────────────────┘
                 │
                 ▼
 ┌────────────────────────────────┐
-│  2. Pay-Equity Detector Engine │ ──► Group by Role + Level Cohorts & compute median
-└────────────────────────────────┘ ──► Flag salaries >12% below peer median ──► flagged_employees.json
+│  2. Multivariable OLS Engine   │ ──► Controls for Performance, Tenure, Exp, Role, Level
+└────────────────────────────────┘ ──► Computes Fair Salary Predictions & Residual Gaps ($R^2$, $p$-val)
                 │
-        ┌───────┴─────────────────────────────────┐
-        ▼                                         ▼
-┌────────────────────────────────┐       ┌────────────────────────────────┐
-│  3. Streamlit Visual Dashboard │       │  4. Claude LLM Narrative Layer │
-│  (Metrics, Plotly Charts, UI)  │       │  (Plain-English HR Summary)    │
-└────────────────────────────────┘       └────────────────────────────────┘
+        ┌───────┼─────────────────────────────────┐
+        ▼       ▼                                 ▼
+┌───────────────┴────────────────┐       ┌────────────────────────────────┐       ┌────────────────────────────────┐
+│ 3. Outlier Benchmarking        │       │ 4. Interactive Remediation UI  │       │ 5. Multi-Mode Claude AI Layer  │
+│ (Peer Median & Regression)     │       │ (Budget Slider & Solver)       │       │ (Exec, Manager, Compliance)    │
+└────────────────────────────────┘       └────────────────────────────────┘       └────────────────────────────────┘
 ```
 
-1. **Data Generation**: Generates realistic employee records with seeded compensation patterns (e.g., senior female pay gaps) to mimic HRMS exports (BambooHR, Darwinbox).
-2. **Cohort Analysis**: Uses Pandas to calculate peer group medians (`Role` + `Level`) and calculate individual deviations (`% below median`). Anomaly threshold is set at `>12%`.
-3. **Interactive Analytics**: Streamlit presents key metrics, filterable outlier tables, and Plotly visualization charts comparing individual salaries against parity lines.
-4. **LLM Narrative Layer**: Converts structured JSON output into an executive Slack/email summary using Anthropic Claude API (with fallback demo mode if no API key is provided).
-
 ---
 
-## 🛠️ 3. Tech Stack & Purpose of Each Technology
+## 🛠️ 3. Tech Stack & Methodological Purpose
 
-| Technology | Role & Purpose in Project |
+| Technology / Method | Role & Purpose in Platform |
 | :--- | :--- |
-| **Python 3.10+** | Core programming language for data engineering, mathematical calculations, and scripting. |
-| **Pandas** | High-performance data manipulation library used for cohort grouping (`groupby`), transform operations (`median`), and outlier filtering. |
-| **Streamlit** | Rapid web app framework used to build the interactive analytics UI, render filters, and host the AI generation button. |
-| **Plotly Express / Graph Objects** | Visualization engine providing dynamic dark-mode scatter plots (salary vs. peer median parity line) and bar charts. |
-| **Anthropic Claude API** | LLM model (`claude-sonnet-4-6`) used to transform raw outlier JSON data into plain-English prose briefs for HR leadership. |
-| **n8n Automation Engine** *(Conceptual)* | Workflow orchestration architecture for running scheduled runs, pulling HRMS data, calling Claude, and posting summaries to Slack. |
+| **Python 3.10+** | Core data processing and mathematical modeling engine. |
+| **Pandas & NumPy** | Data manipulation, cohort grouping, one-hot encoding, and matrix transformations. |
+| **Statsmodels & Scikit-Learn** | Multivariable Ordinary Least Squares (OLS) linear regression modeling, $R^2$ fit scoring, and $p$-value statistical significance testing. |
+| **Streamlit** | Enterprise dark-mode web application framework with tabbed layout and interactive sliders. |
+| **Plotly Express & Graph Objects** | Dynamic 2D scatter plots (Actual vs. Model Predicted Fair Salary) and disparity distribution histograms. |
+| **Anthropic Claude API** | Natural language model (`claude-sonnet-4-6`) for executive narrative and manager talking point generation. |
 
 ---
 
-## 📁 4. Purpose of Each File in the Repository
+## 📁 4. Repository Structure & File Map
 
 ```
 pay-equity-agent/
-├── generate_mock_data.py     # Script 1: Generates 90 realistic HR employee records
-├── pay_equity_detector.py    # Script 2: Pandas engine for cohort median & outlier detection
-├── generate_summary.py       # Script 3: Anthropic API integration / LLM summary generator
-├── dashboard.py              # Web App: Interactive Streamlit UI & Plotly charts
-├── requirements.txt          # Environment dependencies list (Pandas, Streamlit, Plotly)
-├── .gitignore                # Git exclusion rules for virtualenv, cache, and secrets
-├── hr_data.csv               # Data Output: Raw employee compensation dataset
-├── flagged_employees.json    # Data Output: Structured JSON array of detected pay outliers
-└── README.md                 # Project documentation
+├── analytics_engine.py       # Engine 1: OLS Multivariable Regression & Remediation Budget Solver
+├── pay_equity_detector.py    # Engine 2: Peer Median & Outlier Integration Layer
+├── generate_summary.py       # Engine 3: Multi-mode Claude AI Prompt Generator
+├── generate_mock_data.py     # Script: Generates enriched 76+ employee HR dataset
+├── dashboard.py              # Web App: Interactive Streamlit Enterprise Platform
+├── requirements.txt          # Package dependencies (Pandas, Streamlit, Statsmodels, Scikit-Learn)
+├── .gitignore                # Git exclusions (venv, secrets, cache)
+├── hr_data.csv               # Enriched HR dataset output
+└── flagged_employees.json    # JSON payload of detected compensation anomalies
 ```
-
-### Detailed File Map:
-- **`generate_mock_data.py`**: Creates `hr_data.csv` containing 90 employees across 5 roles, 4 levels, locations, and genders with seeded pay gaps.
-- **`pay_equity_detector.py`**: Ingests `hr_data.csv`, calculates peer median salary for every (`role`, `level`) combination, flags any employee paid `>12%` below median, and exports results to `flagged_employees.json`.
-- **`generate_summary.py`**: Loads `flagged_employees.json`, constructs a prompt, and queries Claude (`claude-sonnet-4-6`). Includes a fallback demo mode if `ANTHROPIC_API_KEY` is not present.
-- **`dashboard.py`**: The Streamlit frontend. Displays metric cards (Active Employees, Flagged Outliers, Female Skew %, Max Gap %), filter controls, Plotly charts, and an interactive "Generate AI Summary" button.
-- **`requirements.txt`**: Declares required Python packages for seamless installation across environments.
-- **`.gitignore`**: Prevents accidental tracking of virtual environments (`venv/`), Python cache (`__pycache__/`), and API key secrets (`.env`).
-- **`hr_data.csv`**: CSV database generated by Step 1.
-- **`flagged_employees.json`**: Formatted JSON data containing flagged outlier records passed to the LLM.
 
 ---
 
 ## 🚀 5. How to Setup & Run
 
-### Prerequisites
-- Python 3.10 or higher installed.
-
-### Step 1: Virtual Environment Setup
+### Step 1: Virtual Environment & Dependency Installation
 ```bash
-# Navigate to project folder
-cd pay-equity-agent
-
 # Create virtual environment
 python -m venv venv
 
-# Activate virtual environment
-# On Windows (PowerShell):
+# Activate virtual environment (Windows PowerShell)
 .\venv\Scripts\Activate.ps1
-# On Windows (CMD):
-.\venv\Scripts\activate.bat
-# On Mac/Linux:
-source venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
@@ -108,45 +84,37 @@ pip install -r requirements.txt
 
 ---
 
-### Step 2: Run CLI Pipeline
+### Step 2: Run Statistical Engine & CLI Pipeline
 ```bash
-# 1. Generate HR mock dataset
+# 1. Generate enriched HR dataset
 python generate_mock_data.py
 
-# 2. Run pay equity outlier detector
+# 2. Run multivariable regression analysis
+python analytics_engine.py
+
+# 3. Run pay equity detector
 python pay_equity_detector.py
 
-# 3. (Optional) Set Anthropic API Key for real Claude response
-$env:ANTHROPIC_API_KEY="your_anthropic_api_key_here"  # PowerShell
-export ANTHROPIC_API_KEY="your_anthropic_api_key_here" # Mac/Linux
+# 4. Set API key (Optional for live Claude API)
+$env:ANTHROPIC_API_KEY="your_api_key_here"
 
-# 4. Run AI summary generator
+# 5. Run AI summary generator
 python generate_summary.py
 ```
 
 ---
 
-### Step 3: Launch Streamlit Dashboard
+### Step 3: Launch Streamlit Enterprise Dashboard
 ```bash
 streamlit run dashboard.py
 ```
-Open `http://localhost:8501` in your browser to interact with the dashboard.
+Navigate to `http://localhost:8501` to view the platform.
 
 ---
 
-## ⚡ 6. Automation Architecture (n8n Integration)
+## 📊 6. Key Features Guide
 
-To transform this standalone build into a recurring enterprise workflow:
-
-1. **Schedule Trigger**: Executes weekly/monthly prior to comp review cycles.
-2. **HRMS Connector**: Pulls live data from BambooHR, Darwinbox, or payroll APIs.
-3. **Subprocess / Python Node**: Executes `pay_equity_detector.py` against live data.
-4. **Anthropic HTTP Node**: Sends `flagged_employees.json` payload to Claude API.
-5. **Slack Node**: Posts the generated executive narrative directly into a `#comp-review` channel.
-
----
-
-## 📌 7. Scope & Disclaimers
-
-- The peer group logic (`Role` + `Level`) and 12% threshold are simplified for demo purposes. A full production implementation would weight tenure, performance ratings, and location cost-of-living index.
-- This is an open-source demonstration prototype demonstrating software development, data pipeline design, and LLM integration.
+- **Tab 1: Outlier Analytics & Data**: View peer cohort anomalies (>12% below median), filter by Role/Level/Gender, and export CSV reports.
+- **Tab 2: Multivariable Regression Model**: Interactive scatter plot comparing Actual vs. Model Predicted Fair Salary based on performance & experience.
+- **Tab 3: Remediation & Budget Simulator**: Drag the budget slider (e.g. ₹20 Lakhs) to simulate real-time pay parity adjustments.
+- **Tab 4: AI Executive Briefing Center**: Select between *Executive Summary*, *Manager 1-on-1 Talking Points*, and *Compliance Memo*, then click **Generate AI Briefing**.

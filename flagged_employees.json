@@ -1,52 +1,98 @@
 [
   {
-    "employee_id": "E072",
-    "role": "Sales Executive",
-    "level": "L4",
-    "gender": "Female",
-    "location": "Bangalore",
-    "salary_lakhs": 18.82,
-    "peer_median_lakhs": 23.23,
-    "pct_below_median": 19.0
-  },
-  {
-    "employee_id": "E034",
+    "employee_id": "E032",
     "role": "Product Manager",
     "level": "L4",
     "gender": "Female",
     "location": "Remote",
-    "salary_lakhs": 31.64,
-    "peer_median_lakhs": 38.71,
-    "pct_below_median": 18.3
+    "salary_lakhs": 36.01,
+    "peer_median_lakhs": 50.9,
+    "pct_below_median": 29.3,
+    "performance_rating": 3.8,
+    "tenure_years": 4.1
   },
   {
-    "employee_id": "E015",
+    "employee_id": "E012",
+    "role": "Software Engineer",
+    "level": "L3",
+    "gender": "Female",
+    "location": "Bangalore",
+    "salary_lakhs": 18.88,
+    "peer_median_lakhs": 24.68,
+    "pct_below_median": 23.5,
+    "performance_rating": 3.3,
+    "tenure_years": 0.7
+  },
+  {
+    "employee_id": "E031",
+    "role": "Product Manager",
+    "level": "L3",
+    "gender": "Female",
+    "location": "Bangalore",
+    "salary_lakhs": 24.23,
+    "peer_median_lakhs": 31.08,
+    "pct_below_median": 22.0,
+    "performance_rating": 3.6,
+    "tenure_years": 1.5
+  },
+  {
+    "employee_id": "E071",
+    "role": "Designer",
+    "level": "L3",
+    "gender": "Female",
+    "location": "Bangalore",
+    "salary_lakhs": 18.87,
+    "peer_median_lakhs": 22.52,
+    "pct_below_median": 16.2,
+    "performance_rating": 3.7,
+    "tenure_years": 5.8
+  },
+  {
+    "employee_id": "E008",
+    "role": "Software Engineer",
+    "level": "L2",
+    "gender": "Male",
+    "location": "Remote",
+    "salary_lakhs": 13.24,
+    "peer_median_lakhs": 15.61,
+    "pct_below_median": 15.2,
+    "performance_rating": 2.7,
+    "tenure_years": 1.4
+  },
+  {
+    "employee_id": "E048",
+    "role": "Data Analyst",
+    "level": "L4",
+    "gender": "Female",
+    "location": "Bangalore",
+    "salary_lakhs": 23.91,
+    "peer_median_lakhs": 28.09,
+    "pct_below_median": 14.9,
+    "performance_rating": 3.5,
+    "tenure_years": 3.5
+  },
+  {
+    "employee_id": "E013",
     "role": "Software Engineer",
     "level": "L4",
     "gender": "Female",
-    "location": "Remote",
-    "salary_lakhs": 26.44,
-    "peer_median_lakhs": 31.76,
-    "pct_below_median": 16.8
+    "location": "Bangalore",
+    "salary_lakhs": 31.13,
+    "peer_median_lakhs": 35.74,
+    "pct_below_median": 12.9,
+    "performance_rating": 4.7,
+    "tenure_years": 2.7
   },
   {
-    "employee_id": "E033",
+    "employee_id": "E019",
     "role": "Product Manager",
-    "level": "L4",
+    "level": "L1",
     "gender": "Female",
     "location": "Remote",
-    "salary_lakhs": 33.22,
-    "peer_median_lakhs": 38.71,
-    "pct_below_median": 14.2
-  },
-  {
-    "employee_id": "E076",
-    "role": "Designer",
-    "level": "L1",
-    "gender": "Male",
-    "location": "Bangalore",
-    "salary_lakhs": 6.52,
-    "peer_median_lakhs": 7.41,
-    "pct_below_median": 12.0
+    "salary_lakhs": 9.87,
+    "peer_median_lakhs": 11.29,
+    "pct_below_median": 12.6,
+    "performance_rating": 2.8,
+    "tenure_years": 1.5
   }
 ]

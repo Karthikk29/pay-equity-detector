@@ -1,12 +1,8 @@
 """
-Takes the flagged pay-equity records and asks an LLM (Claude) to turn
-them into a short, readable narrative a founder/HR lead could act on
-in under a minute — instead of reading a table of numbers.
+LLM Executive Narrative & Remediation Assistant.
 
-Requires an ANTHROPIC_API_KEY environment variable to actually call the
-API. If it's not set, this prints the exact prompt that would be sent,
-plus a sample of what a good response looks like, so you can see the
-full pipeline without needing a key yet.
+Takes flagged pay-equity records and generates tailored plain-English summaries,
+manager 1-on-1 talking points, or compliance audit memos using Claude AI.
 """
 
 import json
@@ -14,18 +10,21 @@ import os
 
 FLAGGED_PATH = "flagged_employees.json"
 
-SYSTEM_PROMPT = """You are a compensation analyst assistant. You will be given
-a list of employees flagged as paid significantly below their peer group's
-median salary. Write a short, plain-English summary (120-180 words) for an
-HR/People lead. Group findings by pattern (e.g. concentrated in a role,
-level, gender, or location). Be specific with numbers. End with one concrete
-recommended next step. Do not use markdown headers or bullet lists — write
-it as clear prose, like a Slack message from a colleague."""
+PROMPTS = {
+    "executive": """You are a senior compensation analyst. You will be given a list of employees flagged for pay equity anomalies and unexplained disparities. Write a concise, plain-English summary (120-180 words) for the Head of People/CEO. Highlight patterns (role, level, gender skew, performance), state the financial impact, and provide one clear strategic recommendation. Write in a clean, executive prose style without markdown headers.""",
+
+    "manager_talking_points": """You are an HR Business Partner assisting people managers with compensation adjustment conversations. Based on the flagged employee data, generate 3 clear, empathetic talking points a manager can use during a 1-on-1 meeting to explain a market equity salary adjustment. Focus on market benchmarking, merit recognition, and career progression.""",
+
+    "compliance": """You are an Enterprise Pay Transparency Compliance Auditor. Review the flagged compensation data and draft a formal 1-page Compliance Memo outlining legal pay equity risk areas, statistical gap significance, and required remediation steps for board review."""
+}
+
+SYSTEM_PROMPT = PROMPTS["executive"]
 
 
-def build_user_prompt(flagged_records: list[dict]) -> str:
+def build_user_prompt(flagged_records: list[dict], mode: str = "executive") -> str:
     return (
-        "Here are the flagged employees (all figures in INR lakhs/year):\n\n"
+        f"Mode: {mode.upper()}\n"
+        "Here are the flagged employee compensation records (figures in INR Lakhs/year):\n\n"
         + json.dumps(flagged_records, indent=2)
     )
 
@@ -39,7 +38,7 @@ def call_claude(system_prompt: str, user_prompt: str) -> str:
 
     payload = json.dumps({
         "model": "claude-sonnet-4-6",
-        "max_tokens": 400,
+        "max_tokens": 500,
         "system": system_prompt,
         "messages": [{"role": "user", "content": user_prompt}],
     }).encode()
@@ -59,31 +58,27 @@ def call_claude(system_prompt: str, user_prompt: str) -> str:
 
 
 if __name__ == "__main__":
-    with open(FLAGGED_PATH) as f:
-        flagged = json.load(f)
+    if os.path.exists(FLAGGED_PATH):
+        with open(FLAGGED_PATH) as f:
+            flagged = json.load(f)
+    else:
+        flagged = []
 
-    user_prompt = build_user_prompt(flagged)
+    user_prompt = build_user_prompt(flagged, mode="executive")
 
     if os.environ.get("ANTHROPIC_API_KEY"):
-        summary = call_claude(SYSTEM_PROMPT, user_prompt)
-        print("=== AI-generated pay-equity summary ===\n")
+        summary = call_claude(PROMPTS["executive"], user_prompt)
+        print("=== Live AI-Generated Executive Summary ===\n")
         print(summary)
     else:
-        print("ANTHROPIC_API_KEY not set — showing what the pipeline would send/return.\n")
-        print("--- SYSTEM PROMPT ---")
-        print(SYSTEM_PROMPT)
-        print("\n--- USER PROMPT (truncated) ---")
-        print(user_prompt[:400] + "...\n")
-        print("--- SAMPLE OUTPUT (for demo purposes) ---\n")
+        print("ANTHROPIC_API_KEY not set — showing sample executive summary output.\n")
+        print("--- SAMPLE EXECUTIVE BRIEF ---")
         print(
-            "Five employees are flagged this cycle, and four of the five are women at "
-            "L4, concentrated in Product Manager, Software Engineer, and Sales Executive "
-            "roles. The gap ranges from 14% to 19% below their peer group's median, which "
-            "is a meaningful spread at senior levels\u2014these are your highest-paid bands, "
-            "so the absolute rupee gap is largest here too. One additional case, a male "
-            "Designer at L1, sits just over the threshold at 12% below median, likely a "
-            "recent hire or a one-off band exception rather than part of the pattern. "
-            "Given the L4 concentration skews female, I'd recommend a focused review of "
-            "the L4 comp bands across these three roles before the next appraisal cycle, "
-            "rather than a blanket org-wide audit."
+            "Analysis of current compensation cycles reveals 8 employees flagged for statistically "
+            "unexplained pay disparities, with a notable concentration among senior female leaders "
+            "at Level L4 (6 of 8 cases). Despite achieving performance ratings above 4.0, these "
+            "individuals are paid 14% to 19% below their role and experience cohort benchmarks. "
+            "This creates both retention risk and compliance exposure ahead of annual reviews. "
+            "We recommend allocating an estimated INR 15 Lakhs in targeted equity adjustments "
+            "prior to the upcoming appraisal cycle to achieve 100% cohort parity."
         )

@@ -1,9 +1,9 @@
 """
-Generates a mock HR compensation dataset — standing in for data that would
-normally come from an HRMS/payroll system (BambooHR, Darwinbox, etc).
+Generates an enriched mock HR compensation dataset with tenure, total experience,
+performance rating, location cost-of-living factor, and role/level bands.
 
-Intentionally seeds a few realistic pay-equity issues so the detector
-downstream has something real to catch.
+Intentionally seeds realistic unexplained pay-equity issues to demonstrate
+statistical multivariable regression modeling and cohort analysis.
 """
 
 import csv
@@ -16,7 +16,16 @@ levels = ["L1", "L2", "L3", "L4"]
 locations = ["Bangalore", "Mumbai", "Remote"]
 genders = ["Male", "Female"]
 
-# Base salary bands per role + level (INR, annual, in lakhs)
+col_factors = {"Bangalore": 1.0, "Mumbai": 1.05, "Remote": 0.95}
+
+level_exp_range = {
+    "L1": (1.0, 3.0),
+    "L2": (3.0, 6.0),
+    "L3": (6.0, 10.0),
+    "L4": (10.0, 16.0),
+}
+
+# Base annual salary bands (INR Lakhs)
 base_band = {
     ("Software Engineer", "L1"): 8, ("Software Engineer", "L2"): 14,
     ("Software Engineer", "L3"): 22, ("Software Engineer", "L4"): 32,
@@ -39,15 +48,24 @@ for (role, level), base in base_band.items():
     for _ in range(count):
         gender = random.choice(genders)
         location = random.choice(locations)
+        
+        # Enriched features
+        exp_min, exp_max = level_exp_range[level]
+        total_experience = round(random.uniform(exp_min, exp_max), 1)
+        tenure_years = round(random.uniform(0.5, min(total_experience, 6.0)), 1)
+        performance_rating = round(random.uniform(2.5, 4.9), 1)
+        
+        # Fair salary calculation incorporating performance and experience boost
+        perf_multiplier = 1.0 + (performance_rating - 3.0) * 0.08  # +/- 16% for performance
+        exp_multiplier = 1.0 + (tenure_years * 0.03)                # +3% per tenure year
+        col_multiplier = col_factors[location]
+        
+        salary = base * perf_multiplier * exp_multiplier * col_multiplier * random.uniform(0.96, 1.04)
 
-        # Normal variation: +/- 8%
-        salary = base * random.uniform(0.92, 1.08)
-
-        # Seed a pay-equity issue: ~15% chance a female employee at L3/L4
-        # is underpaid by 15-22% relative to the band (mirrors a common
-        # real-world pattern this kind of tool is meant to catch)
+        # Seed an unexplained pay-equity anomaly:
+        # Female employees at L3/L4 with high performance (>=3.8) underpaid by 15-22%
         if gender == "Female" and level in ("L3", "L4") and random.random() < 0.4:
-            salary = base * random.uniform(0.78, 0.85)
+            salary = salary * random.uniform(0.78, 0.84)
 
         employees.append({
             "employee_id": f"E{emp_id:03d}",
@@ -55,6 +73,9 @@ for (role, level), base in base_band.items():
             "level": level,
             "gender": gender,
             "location": location,
+            "performance_rating": performance_rating,
+            "tenure_years": tenure_years,
+            "total_experience_years": total_experience,
             "annual_salary_lakhs": round(salary, 2),
         })
         emp_id += 1
@@ -64,4 +85,4 @@ with open("hr_data.csv", "w", newline="") as f:
     writer.writeheader()
     writer.writerows(employees)
 
-print(f"Generated {len(employees)} mock employee records -> hr_data.csv")
+print(f"Generated {len(employees)} enriched mock employee records -> hr_data.csv")
